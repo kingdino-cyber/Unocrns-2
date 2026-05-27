@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦄 All About Unicorns!</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d001a;
+      color: #f0e6ff;
+      overflow-x: hidden;
+    }
+
+    /* ===== ANIMATED STARFIELD ===== */
+    #stars-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--dur, 3s) infinite alternate ease-in-out;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.1; transform: scale(0.8); }
+      to   { opacity: 1;   transform: scale(1.2); }
+    }
+
+    /* ===== RAINBOW AURORA ===== */
+    .aurora {
+      position: fixed;
+      top: -40%;
+      left: -20%;
+      width: 140%;
+      height: 70%;
+      background: radial-gradient(ellipse at 50% 0%,
+        rgba(255,0,255,0.18) 0%,
+        rgba(100,0,255,0.15) 30%,
+        rgba(0,200,255,0.12) 60%,
+        transparent 80%);
+      filter: blur(60px);
+      animation: aurora-drift 10s infinite alternate ease-in-out;
+      z-index: 0;
+    }
+    @keyframes aurora-drift {
+      from { transform: translateX(-5%) rotate(-3deg); }
+      to   { transform: translateX(5%)  rotate(3deg); }
+    }
+
+    /* ===== LAYOUT ===== */
+    main { position: relative; z-index: 1; }
+
+    section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 100px 24px 60px;
+    }
+
+    .hero-unicorn {
+      font-size: clamp(80px, 16vw, 160px);
+      display: block;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(220,100,255,0.8));
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0);   }
+      50%       { transform: translateY(-22px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff8fff, #c77dff, #80bfff, #9effd6, #fffa80, #ff8fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: rainbow-text 4s linear infinite;
+      margin: 20px 0 10px;
+    }
+    @keyframes rainbow-text {
+      to { background-position: 200% center; }
+    }
+
+    .hero p.subtitle {
+      font-size: 1.25rem;
+      color: #c8a8ff;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .scroll-hint {
+      font-size: 0.9rem;
+      color: #a07ccc;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+      display: inline-block;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: #e0b8ff;
+      letter-spacing: 1px;
+      text-shadow: 0 0 20px rgba(200,120,255,0.5);
+    }
+    .section-header p {
+      color: #b99de0;
+      margin-top: 10px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .divider {
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff79f2, #a855f7, #38bdf8);
+      border-radius: 2px;
+      margin: 16px auto 0;
+    }
+
+    /* ===== FACT CARDS ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,120,255,0.25);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(200,120,255,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(168,85,247,0.3);
+      border-color: rgba(200,120,255,0.6);
+    }
+    .card-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #e5ccff;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: #c0a0e0;
+      line-height: 1.65;
+    }
+
+    /* ===== MYTHS VS FACTS TABLE ===== */
+    .mv-table { width: 100%; border-collapse: collapse; }
+    .mv-table thead tr {
+      background: linear-gradient(90deg, rgba(168,85,247,0.35), rgba(56,189,248,0.25));
+    }
+    .mv-table th {
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e0ccff;
+      text-align: left;
+      border-bottom: 1px solid rgba(200,120,255,0.3);
+    }
+    .mv-table td {
+      padding: 14px 20px;
+      font-size: 0.93rem;
+      color: #c8b0e8;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      line-height: 1.55;
+      vertical-align: top;
+    }
+    .mv-table tr:last-child td { border-bottom: none; }
+    .mv-table tr:hover td { background: rgba(168,85,247,0.06); }
+    .mv-table .myth-col { color: #ff9fa0; }
+    .mv-table .fact-col { color: #9effe0; }
+
+    /* ===== MAGIC POWERS ===== */
+    .powers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .power-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(200,120,255,0.15);
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: background 0.3s;
+    }
+    .power-item:hover { background: rgba(168,85,247,0.08); }
+    .power-icon { font-size: 2rem; flex-shrink: 0; }
+    .power-item h3 { font-size: 1rem; font-weight: 700; color: #e0c8ff; margin-bottom: 5px; }
+    .power-item p  { font-size: 0.9rem; color: #b89fd8; line-height: 1.6; }
+
+    /* ===== QUIZ ===== */
+    #quiz-section { background: rgba(255,255,255,0.015); border-radius: 32px; }
+    .quiz-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,120,255,0.25);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .quiz-q { font-size: 1.15rem; font-weight: 700; color: #e8d4ff; margin-bottom: 20px; }
+    .quiz-answers { display: flex; flex-direction: column; gap: 12px; }
+    .quiz-btn {
+      background: rgba(168,85,247,0.15);
+      border: 1px solid rgba(200,120,255,0.3);
+      border-radius: 12px;
+      padding: 14px 20px;
+      color: #ddc8ff;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .quiz-btn:hover { background: rgba(168,85,247,0.3); border-color: rgba(200,120,255,0.7); transform: translateX(4px); }
+    .quiz-btn.correct { background: rgba(30,200,100,0.25); border-color: #3fdb8a; color: #9fffd6; }
+    .quiz-btn.wrong   { background: rgba(220,60,60,0.25);  border-color: #f87171; color: #ffaaaa; }
+    .quiz-btn:disabled { cursor: default; transform: none; }
+    #quiz-result {
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      min-height: 26px;
+    }
+    #next-q {
+      margin-top: 16px;
+      background: linear-gradient(90deg, #a855f7, #38bdf8);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 26px;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      transition: opacity 0.2s;
+    }
+    #next-q:hover { opacity: 0.85; }
+    #quiz-score { text-align: center; color: #c8a8ff; font-size: 1rem; margin-top: 14px; }
+
+    /* ===== GALLERY ===== */
+    .emoji-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 16px;
+    }
+    .emoji-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(200,120,255,0.18);
+      border-radius: 16px;
+      padding: 18px 10px;
+      cursor: default;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .emoji-tile:hover {
+      transform: scale(1.12) rotate(-3deg);
+      box-shadow: 0 8px 28px rgba(168,85,247,0.4);
+    }
+    .emoji-tile span:first-child { font-size: 2.4rem; }
+    .emoji-tile span:last-child  { font-size: 0.75rem; color: #b09ad0; text-align: center; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: #7a5ea0;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+    footer span { color: #a855f7; }
+
+    /* ===== SPARKLE CURSOR ===== */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: sparkle-fade 0.8s ease-out forwards;
+    }
+    @keyframes sparkle-fade {
+      0%   { transform: scale(1) translateY(0);   opacity: 1; }
+      100% { transform: scale(0) translateY(-30px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div id="stars-bg"></div>
+<div class="aurora"></div>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <span class="hero-unicorn">🦄</span>
+    <h1>All About Unicorns!</h1>
+    <p class="subtitle">Step into the magical world of the most legendary creature ever to grace mythology, folklore, and your favorite sticker collection.</p>
+    <span class="scroll-hint">▼ scroll down ▼</span>
+  </section>
+
+  <!-- ===== FAST FACTS ===== -->
+  <section>
+    <div class="section-header">
+      <h2>✨ Fast Facts</h2>
+      <div class="divider"></div>
+      <p>Everything you need to know about these majestic beings.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">📖</span>
+        <h3>Ancient Origins</h3>
+        <p>Unicorns appear in ancient Greek writings as early as 400 BC — but the Greeks thought they were real animals from Persia, not myths! Ctesias described them as wild donkeys with a single horn.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+        <h3>Scotland's National Animal</h3>
+        <p>The unicorn has been Scotland's national animal since the 12th century. It represents purity, power, and independence — and it appears on the royal coat of arms in chains, symbolising its untameable nature.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🦌</span>
+        <h3>Physical Description</h3>
+        <p>Classically depicted as a white horse with a single spiraling horn (the <em>alicorn</em>), a lion's tail, and cloven hooves. The horn was said to be about 60 cm long and twisted like a corkscrew.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">💎</span>
+        <h3>The Magical Horn</h3>
+        <p>The alicorn (horn) was believed to purify poisoned water and cure illness. Ground alicorn was sold as medicine in medieval Europe — usually narwhal tusk — for up to 10 times the price of gold!</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌍</span>
+        <h3>Worldwide Legends</h3>
+        <p>Unicorn-like creatures appear in Chinese (qilin), Persian (karkadann), and Indian (sharabha) mythology. They're one of the most universal mythological creatures on Earth.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎠</span>
+        <h3>Only the Pure Can Tame One</h3>
+        <p>Medieval European tradition held that unicorns could only be tamed by a maiden with a pure heart. This symbolism made the unicorn a powerful emblem of chastity and grace.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAGICAL POWERS ===== -->
+  <section>
+    <div class="section-header">
+      <h2>🔮 Magical Powers</h2>
+      <div class="divider"></div>
+      <p>What makes unicorns so incredibly powerful?</p>
+    </div>
+    <div class="powers-list">
+      <div class="power-item">
+        <span class="power-icon">💧</span>
+        <div>
+          <h3>Water Purification</h3>
+          <p>A unicorn's horn could render any poisoned or cursed water safe to drink — just by dipping it in. This led to the widespread trade of "alicorn" powder throughout the Middle Ages.</p>
+        </div>
+      </div>
+      <div class="power-item">
+        <span class="power-icon">✨</span>
+        <div>
+          <h3>Healing & Curing Illness</h3>
+          <p>Contact with a unicorn was believed to cure disease. Its tears, blood, and hair were all said to carry potent healing properties — making it the ultimate magical medicine cabinet.</p>
+        </div>
+      </div>
+      <div class="power-item">
+        <span class="power-icon">🌈</span>
+        <div>
+          <h3>Rainbow Trails</h3>
+          <p>In modern folklore, unicorns leave shimmering rainbow trails wherever they gallop. Some stories say their hoofprints fill with wildflowers, and their mane sparkles like stardust.</p>
+        </div>
+      </div>
+      <div class="power-item">
+        <span class="power-icon">🛡️</span>
+        <div>
+          <h3>Protection from Evil</h3>
+          <p>Unicorns were considered guardians against evil spirits and dark magic. Carrying an alicorn amulet was thought to protect you from witchcraft and poison.</p>
+        </div>
+      </div>
+      <div class="power-item">
+        <span class="power-icon">🌟</span>
+        <div>
+          <h3>Immortality & Eternal Youth</h3>
+          <p>Various legends claim that a single hair from a unicorn's mane could grant youth, or that drinking from a pool where a unicorn bathed could extend your lifespan dramatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MYTHS vs FACTS ===== -->
+  <section>
+    <div class="section-header">
+      <h2>📜 Myths vs. Facts</h2>
+      <div class="divider"></div>
+    </div>
+    <div style="overflow-x:auto; border-radius:16px; border:1px solid rgba(200,120,255,0.2);">
+      <table class="mv-table">
+        <thead>
+          <tr>
+            <th>🔴 Common Myth</th>
+            <th>🟢 Historical Fact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="myth-col">Unicorns are a modern fantasy invention.</td>
+            <td class="fact-col">Records go back to ancient Greece (~400 BC) and ancient China (~2700 BC).</td>
+          </tr>
+          <tr>
+            <td class="myth-col">Unicorns have always been rainbow-coloured.</td>
+            <td class="fact-col">Classical unicorns were almost always described as pure white.</td>
+          </tr>
+          <tr>
+            <td class="myth-col">The word "alicorn" means a winged unicorn.</td>
+            <td class="fact-col">"Alicorn" originally referred specifically to the unicorn's magical horn, not a winged horse.</td>
+          </tr>
+          <tr>
+            <td class="myth-col">Nobody ever believed unicorns were real.</td>
+            <td class="fact-col">Medieval scholars, physicians, and even royalty genuinely believed in unicorns and paid fortunes for their horns.</td>
+          </tr>
+          <tr>
+            <td class="myth-col">The unicorn is a uniquely European creature.</td>
+            <td class="fact-col">Similar horned creatures appear in Chinese, Persian, Indian, and Middle Eastern traditions independently.</td>
+          </tr>
+          <tr>
+            <td class="myth-col">Unicorns only appear in fantasy fiction today.</td>
+            <td class="fact-col">Scotland still uses the unicorn as its official national animal, appearing on government documents and currency.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz-section">
+    <div class="section-header">
+      <h2>🎯 Unicorn Trivia Quiz</h2>
+      <div class="divider"></div>
+      <p>Test your magical knowledge!</p>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-q" id="quiz-question">Loading question…</div>
+      <div class="quiz-answers" id="quiz-answers"></div>
+      <div id="quiz-result"></div>
+      <button id="next-q">Next Question →</button>
+    </div>
+    <div id="quiz-score"></div>
+  </section>
+
+  <!-- ===== EMOJI GALLERY ===== -->
+  <section>
+    <div class="section-header">
+      <h2>🎨 Unicorn Universe</h2>
+      <div class="divider"></div>
+      <p>Hover to make them dance! 🕺</p>
+    </div>
+    <div class="emoji-gallery">
+      <div class="emoji-tile"><span>🦄</span><span>Classic Unicorn</span></div>
+      <div class="emoji-tile"><span>🌈</span><span>Rainbow Trail</span></div>
+      <div class="emoji-tile"><span>✨</span><span>Magic Sparkle</span></div>
+      <div class="emoji-tile"><span>💎</span><span>Alicorn Horn</span></div>
+      <div class="emoji-tile"><span>🌸</span><span>Flower Hooves</span></div>
+      <div class="emoji-tile"><span>🌟</span><span>Stardust Mane</span></div>
+      <div class="emoji-tile"><span>🏔️</span><span>Mountain Home</span></div>
+      <div class="emoji-tile"><span>🌊</span><span>Sea Unicorn</span></div>
+      <div class="emoji-tile"><span>🌙</span><span>Moon Gallop</span></div>
+      <div class="emoji-tile"><span>🔮</span><span>Crystal Magic</span></div>
+      <div class="emoji-tile"><span>💜</span><span>Pure Heart</span></div>
+      <div class="emoji-tile"><span>🪄</span><span>Wand Power</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Made with <span>💜</span> and a sprinkle of unicorn magic ✨
+</footer>
+
+<script>
+  /* ===== STARFIELD ===== */
+  const bg = document.getElementById('stars-bg');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --dur:${(Math.random()*3+1.5).toFixed(1)}s;
+      animation-delay:${(Math.random()*4).toFixed(1)}s;
+    `;
+    bg.appendChild(s);
+  }
+
+  /* ===== SPARKLE CURSOR ===== */
+  const SPARKS = ['✨','⭐','💫','🌟','⚡','🌈','💜','🦄'];
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 5; i++) {
+      const el = document.createElement('div');
+      el.className = 'sparkle';
+      el.textContent = SPARKS[Math.floor(Math.random() * SPARKS.length)];
+      el.style.left = (e.clientX + (Math.random()-0.5)*40) + 'px';
+      el.style.top  = (e.clientY + (Math.random()-0.5)*40) + 'px';
+      el.style.animationDelay = (Math.random()*0.2).toFixed(2) + 's';
+      document.body.appendChild(el);
+      el.addEventListener('animationend', () => el.remove());
+    }
+  });
+
+  /* ===== QUIZ ===== */
+  const questions = [
+    {
+      q: "What is the name of a unicorn's horn?",
+      answers: ["Spiricorn","Alicorn","Cornhorn","Narwhal"],
+      correct: 1
+    },
+    {
+      q: "Which country has the unicorn as its national animal?",
+      answers: ["Ireland","Wales","Scotland","Norway"],
+      correct: 2
+    },
+    {
+      q: "In medieval times, what was fake 'alicorn' usually made from?",
+      answers: ["Ivory","Rhino horn","Horse bone","Narwhal tusk"],
+      correct: 3
+    },
+    {
+      q: "In ancient Greek accounts, where were unicorns said to come from?",
+      answers: ["Egypt","India/Persia","China","Greece itself"],
+      correct: 1
+    },
+    {
+      q: "What was the unicorn's horn believed to do to poisoned water?",
+      answers: ["Make it fizzy","Purify it","Freeze it","Turn it to wine"],
+      correct: 1
+    },
+    {
+      q: "What is the Chinese equivalent of the unicorn called?",
+      answers: ["Kirin/Qilin","Lung","Feng","Baihu"],
+      correct: 0
+    },
+    {
+      q: "Who could tame a unicorn according to medieval European tradition?",
+      answers: ["A mighty knight","A wise king","A maiden with a pure heart","A skilled wizard"],
+      correct: 2
+    },
+    {
+      q: "What colour were classical unicorns traditionally depicted as?",
+      answers: ["Rainbow-coloured","Pearlescent pink","Pure white","Silvery blue"],
+      correct: 2
+    },
+  ];
+
+  let qIndex = 0, score = 0, answered = false;
+
+  function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
+  const order = shuffle([...Array(questions.length).keys()]);
+
+  function loadQuestion() {
+    answered = false;
+    const qi = order[qIndex];
+    const q = questions[qi];
+    document.getElementById('quiz-question').textContent = `Q${qIndex+1}. ${q.q}`;
+    const container = document.getElementById('quiz-answers');
+    container.innerHTML = '';
+    document.getElementById('quiz-result').textContent = '';
+    document.getElementById('next-q').style.display = 'none';
+    updateScore();
+
+    q.answers.forEach((ans, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-btn';
+      btn.textContent = `${['A','B','C','D'][i]}. ${ans}`;
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const allBtns = container.querySelectorAll('.quiz-btn');
+        allBtns.forEach(b => b.disabled = true);
+        if (i === q.correct) {
+          btn.classList.add('correct');
+          score++;
+          document.getElementById('quiz-result').textContent = '✅ Correct! Well done, unicorn expert!';
+          document.getElementById('quiz-result').style.color = '#7affc4';
+        } else {
+          btn.classList.add('wrong');
+          allBtns[q.correct].classList.add('correct');
+          document.getElementById('quiz-result').textContent = `❌ Not quite! The answer was: ${q.answers[q.correct]}`;
+          document.getElementById('quiz-result').style.color = '#ff9090';
+        }
+        updateScore();
+        if (qIndex < questions.length - 1) {
+          document.getElementById('next-q').style.display = 'inline-block';
+        } else {
+          const finishMsg = document.createElement('p');
+          finishMsg.style.cssText = 'margin-top:16px;font-size:1.1rem;font-weight:700;color:#e0b8ff;';
+          const pct = Math.round((score/questions.length)*100);
+          finishMsg.textContent = `🎉 Quiz complete! You scored ${score}/${questions.length} (${pct}%)`;
+          container.parentElement.appendChild(finishMsg);
+        }
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  function updateScore() {
+    document.getElementById('quiz-score').textContent =
+      qIndex > 0 || answered
+        ? `Score: ${score} / ${Math.min(qIndex + (answered?1:0), questions.length)}`
+        : '';
+  }
+
+  document.getElementById('next-q').addEventListener('click', () => {
+    qIndex++;
+    if (qIndex < questions.length) loadQuestion();
+  });
+
+  loadQuestion();
+</script>
+</body>
+</html>
